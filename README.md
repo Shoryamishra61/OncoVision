@@ -1,3 +1,12 @@
+---
+title: OncoVision
+emoji: 🔬
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_port: 7860
+---
+
 # OncoVision: Lung Cancer Histopathology Classifier
 
 [![Test Suite](https://img.shields.io/badge/tests-passing-brightgreen)](#)
