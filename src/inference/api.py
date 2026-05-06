@@ -55,10 +55,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Mount the static web UI
-WEB_DIR = PROJECT_ROOT / "web"
-if WEB_DIR.exists():
-    app.mount("/", StaticFiles(directory=str(WEB_DIR), html=True), name="web")
+
 
 
 def load_predictor() -> None:
@@ -222,3 +219,8 @@ def _error(status_code: int, error_code: str, message: str) -> HTTPException:
         status_code=status_code,
         detail={"error": error_code, "message": message, "status_code": status_code},
     )
+
+# Mount the static web UI (MUST BE LAST to avoid overriding API routes)
+WEB_DIR = PROJECT_ROOT / "web"
+if WEB_DIR.exists():
+    app.mount("/", StaticFiles(directory=str(WEB_DIR), html=True), name="web")
