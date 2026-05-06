@@ -1,0 +1,342 @@
+{
+  "calibration": {
+    "ece_after": 0.0021806307633717758,
+    "ece_before": 0.0029498398303985213,
+    "improvement": 0.0007692090670267456,
+    "mce_after": 0.30099916458129883,
+    "mce_before": 0.6582636833190918,
+    "temperature": 1.4245372836006174
+  },
+  "headline": {
+    "accuracy": "0.9973 [0.9951\u20130.9993]",
+    "ece": "0.0029498398303985213",
+    "f1_weighted": "0.9973 [0.9951\u20130.9993]",
+    "latency_p50": "222.7ms",
+    "ood_auroc": "0.4816",
+    "roc_auc": "1.0000",
+    "throughput": "4.5 img/s"
+  },
+  "latency": {
+    "max_ms": 251.6615999993519,
+    "mean_ms": 224.2746079993958,
+    "min_ms": 219.06029999809107,
+    "n_runs": 50,
+    "p50_ms": 222.6954499965359,
+    "p95_ms": 231.4077049970365,
+    "p99_ms": 247.979053999079,
+    "std_ms": 5.610945839936742,
+    "throughput_ips": 4.4588195200532645
+  },
+  "metrics": {
+    "accuracy": {
+      "ci_lower": 0.9951111111111111,
+      "ci_upper": 0.9993444444444444,
+      "mean": 0.9974533333333333,
+      "n_bootstrap": 100,
+      "point": 0.9973333333333333,
+      "std": 0.00105335208609655
+    },
+    "class_names": [
+      "lung_benign",
+      "lung_aca",
+      "lung_scc"
+    ],
+    "confusion_matrix": [
+      [
+        750,
+        0,
+        0
+      ],
+      [
+        1,
+        747,
+        2
+      ],
+      [
+        0,
+        3,
+        747
+      ]
+    ],
+    "f1_weighted": {
+      "ci_lower": 0.9951114159285881,
+      "ci_upper": 0.9993444396458198,
+      "mean": 0.9974528469375951,
+      "n_bootstrap": 100,
+      "point": 0.9973327401478844,
+      "std": 0.001053703387492126
+    },
+    "n_bootstrap": 100,
+    "n_classes": 3,
+    "n_samples": 2250,
+    "normalized_confusion_matrix": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0013333333333333333,
+        0.996,
+        0.0026666666666666666
+      ],
+      [
+        0.0,
+        0.004,
+        0.996
+      ]
+    ],
+    "per_class": {
+      "lung_aca": {
+        "f1": 0.996,
+        "fn": 3,
+        "fp": 3,
+        "precision": 0.996,
+        "recall": 0.996,
+        "sensitivity": 0.996,
+        "specificity": 0.998,
+        "support": 750,
+        "tn": 1497,
+        "tp": 747
+      },
+      "lung_benign": {
+        "f1": 0.9993337774816788,
+        "fn": 0,
+        "fp": 1,
+        "precision": 0.9986684420772304,
+        "recall": 1.0,
+        "sensitivity": 1.0,
+        "specificity": 0.9993333333333333,
+        "support": 750,
+        "tn": 1499,
+        "tp": 750
+      },
+      "lung_scc": {
+        "f1": 0.9966644429619747,
+        "fn": 3,
+        "fp": 2,
+        "precision": 0.9973297730307076,
+        "recall": 0.996,
+        "sensitivity": 0.996,
+        "specificity": 0.9986666666666667,
+        "support": 750,
+        "tn": 1498,
+        "tp": 747
+      }
+    },
+    "precision_weighted": {
+      "ci_lower": 0.9951375298436395,
+      "ci_upper": 0.9993458342758342,
+      "mean": 0.9974563304646717,
+      "n_bootstrap": 100,
+      "point": 0.9973327383693126,
+      "std": 0.0010520196858402665
+    },
+    "recall_weighted": {
+      "ci_lower": 0.9951111111111111,
+      "ci_upper": 0.9993444444444444,
+      "mean": 0.9974533333333333,
+      "n_bootstrap": 100,
+      "point": 0.9973333333333333,
+      "std": 0.00105335208609655
+    },
+    "roc_auc_macro": {
+      "ci_lower": 0.9998999292938425,
+      "ci_upper": 0.9999991273885211,
+      "mean": 0.9999565363276219,
+      "n_bootstrap": 100,
+      "point": 0.9999540740740741,
+      "std": 2.7703181565129683e-05
+    },
+    "timestamp": "2026-05-06T15:48:14"
+  },
+  "model_path": "models\\checkpoints\\best_model.keras",
+  "n_samples": 2250,
+  "ood": {
+    "auprc": 0.47603505093434095,
+    "auroc": 0.48160000000000003,
+    "details": [
+      {
+        "confidence": 0.9999532699584961,
+        "entropy": 0.0005141001893207431,
+        "feature_norm": 27.428016662597656,
+        "is_ood_pred": false,
+        "label": "in_dist",
+        "name": "in_dist_0"
+      },
+      {
+        "confidence": 1.0,
+        "entropy": 3.00454161106245e-07,
+        "feature_norm": 32.30549621582031,
+        "is_ood_pred": false,
+        "label": "in_dist",
+        "name": "in_dist_1"
+      },
+      {
+        "confidence": 1.0,
+        "entropy": 2.428756999961479e-07,
+        "feature_norm": 28.35352325439453,
+        "is_ood_pred": false,
+        "label": "in_dist",
+        "name": "in_dist_2"
+      },
+      {
+        "confidence": 1.0,
+        "entropy": 7.610104830746423e-07,
+        "feature_norm": 27.09425926208496,
+        "is_ood_pred": false,
+        "label": "in_dist",
+        "name": "in_dist_3"
+      },
+      {
+        "confidence": 0.999953031539917,
+        "entropy": 0.0005148251075297594,
+        "feature_norm": 32.905853271484375,
+        "is_ood_pred": false,
+        "label": "in_dist",
+        "name": "in_dist_4"
+      },
+      {
+        "category": "noise",
+        "confidence": 1.0,
+        "entropy": 4.605170023097571e-09,
+        "feature_norm": 51.09135818481445,
+        "is_ood_pred": true,
+        "label": "ood",
+        "name": "gaussian_noise_0"
+      },
+      {
+        "category": "noise",
+        "confidence": 1.0,
+        "entropy": 4.605170023097571e-09,
+        "feature_norm": 51.70452117919922,
+        "is_ood_pred": true,
+        "label": "ood",
+        "name": "gaussian_noise_1"
+      },
+      {
+        "category": "noise",
+        "confidence": 1.0,
+        "entropy": 4.605170023097571e-09,
+        "feature_norm": 51.733306884765625,
+        "is_ood_pred": true,
+        "label": "ood",
+        "name": "gaussian_noise_2"
+      },
+      {
+        "category": "noise",
+        "confidence": 1.0,
+        "entropy": 4.605170023097571e-09,
+        "feature_norm": 52.247982025146484,
+        "is_ood_pred": true,
+        "label": "ood",
+        "name": "gaussian_noise_3"
+      },
+      {
+        "category": "noise",
+        "confidence": 1.0,
+        "entropy": 4.605170023097571e-09,
+        "feature_norm": 50.604278564453125,
+        "is_ood_pred": true,
+        "label": "ood",
+        "name": "gaussian_noise_4"
+      },
+      {
+        "category": "noise",
+        "confidence": 1.0,
+        "entropy": 4.605170023097571e-09,
+        "feature_norm": 50.84819412231445,
+        "is_ood_pred": true,
+        "label": "ood",
+        "name": "gaussian_noise_5"
+      },
+      {
+        "category": "noise",
+        "confidence": 1.0,
+        "entropy": 4.605170023097571e-09,
+        "feature_norm": 50.73610305786133,
+        "is_ood_pred": true,
+        "label": "ood",
+        "name": "gaussian_noise_6"
+      },
+      {
+        "category": "noise",
+        "confidence": 1.0,
+        "entropy": 4.605170023097571e-09,
+        "feature_norm": 49.82425308227539,
+        "is_ood_pred": true,
+        "label": "ood",
+        "name": "gaussian_noise_7"
+      },
+      {
+        "category": "noise",
+        "confidence": 1.0,
+        "entropy": 4.605170023097571e-09,
+        "feature_norm": 51.80986404418945,
+        "is_ood_pred": true,
+        "label": "ood",
+        "name": "gaussian_noise_8"
+      },
+      {
+        "category": "noise",
+        "confidence": 1.0,
+        "entropy": 4.605170023097571e-09,
+        "feature_norm": 51.3198127746582,
+        "is_ood_pred": true,
+        "label": "ood",
+        "name": "gaussian_noise_9"
+      },
+      {
+        "category": "solid",
+        "confidence": 0.9990455508232117,
+        "entropy": 0.008240400813519955,
+        "feature_norm": 17.627426147460938,
+        "is_ood_pred": true,
+        "label": "ood",
+        "name": "solid_white"
+      },
+      {
+        "category": "solid",
+        "confidence": 1.0,
+        "entropy": 4.605170023097571e-09,
+        "feature_norm": 22.925521850585938,
+        "is_ood_pred": false,
+        "label": "ood",
+        "name": "solid_black"
+      },
+      {
+        "category": "solid",
+        "confidence": 0.9800302386283875,
+        "entropy": 0.09803919494152069,
+        "feature_norm": 29.33377456665039,
+        "is_ood_pred": false,
+        "label": "ood",
+        "name": "solid_red"
+      },
+      {
+        "category": "solid",
+        "confidence": 0.9978752136230469,
+        "entropy": 0.015207597985863686,
+        "feature_norm": 37.886199951171875,
+        "is_ood_pred": false,
+        "label": "ood",
+        "name": "solid_blue"
+      },
+      {
+        "category": "solid",
+        "confidence": 0.8983871936798096,
+        "entropy": 0.3330964148044586,
+        "feature_norm": 21.878860473632812,
+        "is_ood_pred": true,
+        "label": "ood",
+        "name": "solid_pink"
+      }
+    ],
+    "false_positive_rate": 0.02,
+    "n_in_dist": 50,
+    "n_ood": 25,
+    "ood_detection_rate": 0.68
+  },
+  "split": "test",
+  "timestamp": "20260506_154630"
+}

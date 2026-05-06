@@ -1,0 +1,89 @@
+# OncoVision training configuration.
+# All training, model, and data hyperparameters must be read from this file.
+
+phase1:
+  epochs: 15
+  learning_rate: 1.0e-3
+  batch_size: 32
+  optimizer: adam
+  frozen_layers: all_resnet
+
+phase2:
+  epochs: 25
+  learning_rate: 1.0e-5
+  batch_size: 16
+  optimizer: adam
+  unfrozen_layers: last_30
+
+data:
+  dataset_slug: andrewmvd/lung-and-colon-cancer-histopathological-images
+  download_dir: data/downloads
+  raw_dir: data/raw
+  processed_dir: data/processed
+  augmented_dir: data/augmented
+  image_size: [224, 224]
+  split_ratio: [0.70, 0.15, 0.15]
+  random_seed: 42
+  source_class_names: [lung_n, lung_aca, lung_scc]
+  target_class_names: [lung_benign, lung_aca, lung_scc]
+  image_extensions: [.jpg, .jpeg, .png]
+  stain_normalization:
+    enabled: true
+    target_mean: [180.0, 140.0, 170.0]
+    target_std: [30.0, 25.0, 25.0]
+
+augmentation:
+  rotation_range: 15
+  horizontal_flip: true
+  vertical_flip: true
+  brightness_range: [0.8, 1.2]
+  contrast_range: [0.8, 1.2]
+  zoom_range: [0.9, 1.1]
+  gaussian_noise_std: 0.02
+  hue_shift_range: 8
+  saturation_range: [0.9, 1.1]
+  elastic_deformation:
+    enabled: true
+    alpha: 8.0
+    sigma: 4.0
+  class_aware_target_multiplier: 1.0
+
+model:
+  backbone: resnet50
+  input_shape: [224, 224, 3]
+  num_classes: 3
+  dense_units: [512, 256]
+  dropout_rates: [0.4, 0.3]
+  class_names: [lung_benign, lung_aca, lung_scc]
+  weights: imagenet
+  gradcam_target_layer: conv5_block3_out
+
+training:
+  checkpoint_dir: models/checkpoints
+  tensorboard_dir: logs/tensorboard
+  history_dir: results/reports/training_history
+  cache_datasets: true
+  verbose: 2
+  prefetch_buffer: autotune
+  early_stopping:
+    monitor: val_loss
+    patience: 7
+    restore_best_weights: true
+  reduce_lr:
+    monitor: val_loss
+    factor: 0.5
+    patience: 3
+    min_lr: 1.0e-7
+  learning_schedule:
+    enabled: false
+    warmup_epochs: 3
+    min_learning_rate: 1.0e-7
+
+api:
+  host: 0.0.0.0
+  port: 8000
+  cors_origins: ["*"]
+  max_upload_size_mb: 10
+  allowed_content_types: [image/jpeg, image/png]
+  model_path: models/checkpoints/best_model.keras
+  model_name: OncoVision-ResNet50-v1

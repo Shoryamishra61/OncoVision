@@ -1,0 +1,132 @@
+[
+  {
+    "confidence": 1.0,
+    "heatmap_path": "results\\ct_explainability\\gradcam_samples\\normal_Normal_case__313__00017_heatmap.png",
+    "image_path": "data\\ct_processed\\test\\normal\\Normal case (313)_00017.png",
+    "label": "normal",
+    "original_path": "results\\ct_explainability\\gradcam_samples\\normal_Normal_case__313__00017_original.png",
+    "overlay_path": "results\\ct_explainability\\gradcam_samples\\normal_Normal_case__313__00017_gradcam.png",
+    "prediction": "normal",
+    "probabilities": {
+      "malignant": 8.95661669830794e-11,
+      "normal": 1.0
+    }
+  },
+  {
+    "confidence": 1.0,
+    "heatmap_path": "results\\ct_explainability\\gradcam_samples\\normal_Normal_case__150__00125_heatmap.png",
+    "image_path": "data\\ct_processed\\test\\normal\\Normal case (150)_00125.png",
+    "label": "normal",
+    "original_path": "results\\ct_explainability\\gradcam_samples\\normal_Normal_case__150__00125_original.png",
+    "overlay_path": "results\\ct_explainability\\gradcam_samples\\normal_Normal_case__150__00125_gradcam.png",
+    "prediction": "normal",
+    "probabilities": {
+      "malignant": 5.311528639140306e-08,
+      "normal": 1.0
+    }
+  },
+  {
+    "confidence": 1.0,
+    "heatmap_path": "results\\ct_explainability\\gradcam_samples\\normal_Normal_case__110__00021_heatmap.png",
+    "image_path": "data\\ct_processed\\test\\normal\\Normal case (110)_00021.png",
+    "label": "normal",
+    "original_path": "results\\ct_explainability\\gradcam_samples\\normal_Normal_case__110__00021_original.png",
+    "overlay_path": "results\\ct_explainability\\gradcam_samples\\normal_Normal_case__110__00021_gradcam.png",
+    "prediction": "normal",
+    "probabilities": {
+      "malignant": 1.8905823087611573e-11,
+      "normal": 1.0
+    }
+  },
+  {
+    "confidence": 0.9999849796295166,
+    "heatmap_path": "results\\ct_explainability\\gradcam_samples\\normal_Normal_case__385__00088_heatmap.png",
+    "image_path": "data\\ct_processed\\test\\normal\\Normal case (385)_00088.png",
+    "label": "normal",
+    "original_path": "results\\ct_explainability\\gradcam_samples\\normal_Normal_case__385__00088_original.png",
+    "overlay_path": "results\\ct_explainability\\gradcam_samples\\normal_Normal_case__385__00088_gradcam.png",
+    "prediction": "normal",
+    "probabilities": {
+      "malignant": 1.4985625057306606e-05,
+      "normal": 0.9999849796295166
+    }
+  },
+  {
+    "confidence": 1.0,
+    "heatmap_path": "results\\ct_explainability\\gradcam_samples\\normal_Normal_case__211__00035_heatmap.png",
+    "image_path": "data\\ct_processed\\test\\normal\\Normal case (211)_00035.png",
+    "label": "normal",
+    "original_path": "results\\ct_explainability\\gradcam_samples\\normal_Normal_case__211__00035_original.png",
+    "overlay_path": "results\\ct_explainability\\gradcam_samples\\normal_Normal_case__211__00035_gradcam.png",
+    "prediction": "normal",
+    "probabilities": {
+      "malignant": 3.9351481058089166e-13,
+      "normal": 1.0
+    }
+  },
+  {
+    "confidence": 0.9999744892120361,
+    "heatmap_path": "results\\ct_explainability\\gradcam_samples\\malignant_Malignant_case__295__00048_heatmap.png",
+    "image_path": "data\\ct_processed\\test\\malignant\\Malignant case (295)_00048.png",
+    "label": "malignant",
+    "original_path": "results\\ct_explainability\\gradcam_samples\\malignant_Malignant_case__295__00048_original.png",
+    "overlay_path": "results\\ct_explainability\\gradcam_samples\\malignant_Malignant_case__295__00048_gradcam.png",
+    "prediction": "malignant",
+    "probabilities": {
+      "malignant": 0.9999744892120361,
+      "normal": 2.548005613789428e-05
+    }
+  },
+  {
+    "confidence": 0.9999961853027344,
+    "heatmap_path": "results\\ct_explainability\\gradcam_samples\\malignant_Malignant_case__286__00114_heatmap.png",
+    "image_path": "data\\ct_processed\\test\\malignant\\Malignant case (286)_00114.png",
+    "label": "malignant",
+    "original_path": "results\\ct_explainability\\gradcam_samples\\malignant_Malignant_case__286__00114_original.png",
+    "overlay_path": "results\\ct_explainability\\gradcam_samples\\malignant_Malignant_case__286__00114_gradcam.png",
+    "prediction": "malignant",
+    "probabilities": {
+      "malignant": 0.9999961853027344,
+      "normal": 3.841171746898908e-06
+    }
+  },
+  {
+    "confidence": 0.9999974966049194,
+    "heatmap_path": "results\\ct_explainability\\gradcam_samples\\malignant_Malignant_case__188__00094_heatmap.png",
+    "image_path": "data\\ct_processed\\test\\malignant\\Malignant case (188)_00094.png",
+    "label": "malignant",
+    "original_path": "results\\ct_explainability\\gradcam_samples\\malignant_Malignant_case__188__00094_original.png",
+    "overlay_path": "results\\ct_explainability\\gradcam_samples\\malignant_Malignant_case__188__00094_gradcam.png",
+    "prediction": "malignant",
+    "probabilities": {
+      "malignant": 0.9999974966049194,
+      "normal": 2.5149256543954834e-06
+    }
+  },
+  {
+    "confidence": 0.9999998807907104,
+    "heatmap_path": "results\\ct_explainability\\gradcam_samples\\malignant_Malignant_case__155__00020_heatmap.png",
+    "image_path": "data\\ct_processed\\test\\malignant\\Malignant case (155)_00020.png",
+    "label": "malignant",
+    "original_path": "results\\ct_explainability\\gradcam_samples\\malignant_Malignant_case__155__00020_original.png",
+    "overlay_path": "results\\ct_explainability\\gradcam_samples\\malignant_Malignant_case__155__00020_gradcam.png",
+    "prediction": "malignant",
+    "probabilities": {
+      "malignant": 0.9999998807907104,
+      "normal": 9.839859416160834e-08
+    }
+  },
+  {
+    "confidence": 0.9999998807907104,
+    "heatmap_path": "results\\ct_explainability\\gradcam_samples\\malignant_Malignant_case__519__00068_heatmap.png",
+    "image_path": "data\\ct_processed\\test\\malignant\\Malignant case (519)_00068.png",
+    "label": "malignant",
+    "original_path": "results\\ct_explainability\\gradcam_samples\\malignant_Malignant_case__519__00068_original.png",
+    "overlay_path": "results\\ct_explainability\\gradcam_samples\\malignant_Malignant_case__519__00068_gradcam.png",
+    "prediction": "malignant",
+    "probabilities": {
+      "malignant": 0.9999998807907104,
+      "normal": 1.62998901487299e-07
+    }
+  }
+]

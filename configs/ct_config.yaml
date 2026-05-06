@@ -1,0 +1,71 @@
+# OncoVision CT screening configuration.
+# Parallel to configs/train_config.yaml; do not use this for H&E training.
+
+phase1:
+  epochs: 15
+  learning_rate: 1.0e-3
+  batch_size: 32
+  optimizer: adam
+  frozen_layers: all_resnet
+
+phase2:
+  epochs: 25
+  learning_rate: 1.0e-5
+  batch_size: 16
+  optimizer: adam
+  unfrozen_layers: last_30
+
+data:
+  dataset_slug: hamdallak/the-iqothnccd-lung-cancer-dataset
+  download_dir: data/ct_downloads
+  raw_dir: data/ct_raw
+  processed_dir: data/ct_processed
+  augmented_dir: data/ct_augmented
+  image_size: [224, 224]
+  split_ratio: [0.70, 0.15, 0.15]
+  random_seed: 42
+  target_class_names: [normal, malignant]
+  source_class_aliases:
+    normal: [normal, normal cases, normal case]
+    malignant: [malignant, malignant cases, malignant case]
+  image_extensions: [.jpg, .jpeg, .png, .bmp, .tif, .tiff, .dcm]
+  output_extension: .png
+  auto_crop:
+    enabled: true
+    black_threshold: 60
+    margin_ratio: 0.05
+
+model:
+  backbone: resnet50
+  input_shape: [224, 224, 3]
+  num_classes: 2
+  dense_units: [512, 256]
+  dropout_rates: [0.4, 0.3]
+  class_names: [normal, malignant]
+  weights: imagenet
+  gradcam_target_layer: conv5_block3_out
+
+training:
+  checkpoint_dir: models/ct_checkpoints
+  tensorboard_dir: logs/tensorboard/ct
+  history_dir: results/reports/ct_training_history
+  cache_datasets: true
+  verbose: 2
+  prefetch_buffer: autotune
+  early_stopping:
+    monitor: val_loss
+    patience: 7
+    restore_best_weights: true
+  reduce_lr:
+    monitor: val_loss
+    factor: 0.5
+    patience: 3
+    min_lr: 1.0e-7
+  learning_schedule:
+    enabled: false
+    warmup_epochs: 3
+    min_learning_rate: 1.0e-7
+
+api:
+  ct_model_path: models/ct_checkpoints/best_ct_model.keras
+  model_name: OncoVision-CT-ResNet50-v1

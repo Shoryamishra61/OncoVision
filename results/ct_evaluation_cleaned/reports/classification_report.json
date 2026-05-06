@@ -1,0 +1,54 @@
+{
+  "accuracy": 1.0,
+  "classification_report": {
+    "accuracy": 1.0,
+    "macro avg": {
+      "f1-score": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 147.0
+    },
+    "malignant": {
+      "f1-score": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 84.0
+    },
+    "normal": {
+      "f1-score": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 63.0
+    },
+    "weighted avg": {
+      "f1-score": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 147.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      63,
+      0
+    ],
+    [
+      0,
+      84
+    ]
+  ],
+  "f1_weighted": 1.0,
+  "normalized_confusion_matrix": [
+    [
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0
+    ]
+  ],
+  "precision_weighted": 1.0,
+  "recall_weighted": 1.0,
+  "roc_auc_macro": 1.0
+}

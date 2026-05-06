@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OncoVision | Lung Cancer Histopathology Classifier</title>
+    <meta name="description" content="Research-grade deep learning system for lung cancer classification from H&E stained histopathological images with Grad-CAM explainability.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+
+    <!-- ═══ ONBOARDING: 3-slide fullscreen carousel ═══ -->
+    <div class="ob" id="obOverlay">
+
+      <div class="ob-slide ob-slide--active" data-slide="0">
+        <div class="ob-content">
+          <div class="ob-badge">01 &mdash; Overview</div>
+          <h2 class="ob-h">OncoVision</h2>
+          <p class="ob-sub">Lung cancer histopathology classification system built for research transparency.</p>
+          <div class="ob-divider"></div>
+          <div class="ob-grid3">
+            <div class="ob-block">
+              <div class="ob-block-label">Classification</div>
+              <p class="ob-block-body">Identifies <strong>Benign</strong>, <strong>Adenocarcinoma</strong>, and <strong>Squamous Cell Carcinoma</strong> from H&amp;E-stained tissue slides.</p>
+            </div>
+            <div class="ob-block">
+              <div class="ob-block-label">Explainability</div>
+              <p class="ob-block-body">Every prediction generates a <strong>Grad-CAM heatmap</strong> showing which tissue regions influenced the model's decision.</p>
+            </div>
+            <div class="ob-block">
+              <div class="ob-block-label">Safety</div>
+              <p class="ob-block-body">Tri-signal <strong>OOD detector</strong> rejects non-medical images before inference. All metrics include bootstrap 95% CIs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ob-slide" data-slide="1">
+        <div class="ob-content">
+          <div class="ob-badge">02 &mdash; Architecture</div>
+          <h2 class="ob-h">System Design</h2>
+          <p class="ob-sub">Two-phase transfer learning pipeline with post-hoc calibration.</p>
+          <div class="ob-divider"></div>
+          <div class="ob-pipeline">
+            <div class="ob-pipe"><span class="ob-pipe-n">1</span><span class="ob-pipe-t">Preprocess</span><span class="ob-pipe-d">224&times;224 &middot; ResNet norm</span></div>
+            <svg class="ob-arrow" viewBox="0 0 24 8"><path d="M0 4h20m0 0l-4-3.5M20 4l-4 3.5" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div class="ob-pipe"><span class="ob-pipe-n">2</span><span class="ob-pipe-t">Backbone</span><span class="ob-pipe-d">ResNet-50 &middot; GAP</span></div>
+            <svg class="ob-arrow" viewBox="0 0 24 8"><path d="M0 4h20m0 0l-4-3.5M20 4l-4 3.5" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div class="ob-pipe"><span class="ob-pipe-n">3</span><span class="ob-pipe-t">Head</span><span class="ob-pipe-d">512 &rarr; 256 &rarr; 3</span></div>
+            <svg class="ob-arrow" viewBox="0 0 24 8"><path d="M0 4h20m0 0l-4-3.5M20 4l-4 3.5" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div class="ob-pipe"><span class="ob-pipe-n">4</span><span class="ob-pipe-t">Post-hoc</span><span class="ob-pipe-d">OOD &middot; Grad-CAM</span></div>
+          </div>
+          <div class="ob-metrics">
+            <div class="ob-m"><span class="ob-m-v">99.73%</span><span class="ob-m-l">Accuracy</span></div>
+            <div class="ob-m"><span class="ob-m-v">1.0000</span><span class="ob-m-l">ROC-AUC</span></div>
+            <div class="ob-m"><span class="ob-m-v">0.002</span><span class="ob-m-l">ECE</span></div>
+            <div class="ob-m"><span class="ob-m-v">0.947</span><span class="ob-m-l">OOD AUROC</span></div>
+            <div class="ob-m"><span class="ob-m-v">45/45</span><span class="ob-m-l">Tests</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ob-slide" data-slide="2">
+        <div class="ob-content">
+          <div class="ob-badge ob-badge--warn">03 &mdash; Disclaimer</div>
+          <h2 class="ob-h">Before You Proceed</h2>
+          <p class="ob-sub">Please read the following carefully.</p>
+          <div class="ob-divider"></div>
+          <div class="ob-disclaimer">
+            <p>This system is a <strong>research prototype</strong>. It has not been approved by the FDA, EMA, or any regulatory body.</p>
+            <ul>
+              <li>Predictions are for educational and research purposes only</li>
+              <li>Must never replace expert pathologist review or clinical diagnosis</li>
+              <li>The developers assume no liability for decisions based on this output</li>
+              <li>Always consult a qualified medical professional</li>
+            </ul>
+          </div>
+          <label class="ob-ack" id="obAckLabel">
+            <input type="checkbox" id="obAcknowledge">
+            <span>I understand this is a research tool, not a clinical diagnostic device</span>
+          </label>
+        </div>
+      </div>
+
+      <nav class="ob-nav">
+        <div class="ob-dots">
+          <button class="ob-dot ob-dot--on" data-dot="0"></button>
+          <button class="ob-dot" data-dot="1"></button>
+          <button class="ob-dot" data-dot="2"></button>
+        </div>
+        <button class="btn btn-primary ob-next" id="obContinue">
+          <span id="obBtnText">Continue</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m0 0L9 4m4 4L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </nav>
+    </div>
+
+    <!-- ═══ DISCLAIMER BAR ═══ -->
+    <div class="disclaimer-bar" id="disclaimerBar">
+      <span class="disclaimer-icon">&#9888;</span>
+      <span>Research Use Only &mdash; Not a certified clinical diagnostic tool. All predictions require expert pathologist review.</span>
+      <button class="disclaimer-close" id="disclaimerClose" aria-label="Dismiss">&times;</button>
+    </div>
+
+    <!-- ═══ MAIN APP ═══ -->
+    <main class="app-shell" id="appShell" style="display:none">
+      <header class="app-header">
+        <div class="header-left">
+          <div class="logo-mark"><span class="logo-icon">&#9764;</span></div>
+          <div>
+            <h1>OncoVision</h1>
+            <p class="subtitle">Lung Cancer Histopathology Classifier</p>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="model-stats">
+            <div class="stat-chip" id="statAccuracy" title="Test accuracy (95% CI)"><span class="stat-label">Accuracy</span><span class="stat-value">&mdash;</span></div>
+            <div class="stat-chip" id="statF1" title="Weighted F1"><span class="stat-label">F1</span><span class="stat-value">&mdash;</span></div>
+            <div class="stat-chip" id="statAUC" title="ROC-AUC"><span class="stat-label">AUC</span><span class="stat-value">&mdash;</span></div>
+            <div class="stat-chip" id="statECE" title="ECE"><span class="stat-label">ECE</span><span class="stat-value">&mdash;</span></div>
+          </div>
+          <div class="status-badge" id="healthStatus"><span class="status-dot"></span><span class="status-text">Checking&hellip;</span></div>
+        </div>
+      </header>
+
+      <div class="model-info-bar">
+        <span class="info-tag" id="tagModelName">ResNet-50</span>
+        <span class="info-tag" id="tagBackbone">ImageNet</span>
+        <span class="info-tag" id="tagClasses">3 classes</span>
+        <span class="info-tag" id="tagParams">&mdash; params</span>
+        <span class="info-tag" id="tagGPU">CPU</span>
+        <span class="info-tag tag-green">Temperature Scaled</span>
+      </div>
+
+      <section class="workspace">
+        <div class="upload-row">
+          <div class="card upload-card animate-in">
+            <label class="drop-zone" id="dropZone" for="fileInput">
+              <input id="fileInput" type="file" accept="image/png,image/jpeg">
+              <div class="upload-icon-wrapper">
+                <svg class="upload-icon-svg" viewBox="0 0 48 48" fill="none"><path d="M24 4L24 32M24 4L16 12M24 4L32 12" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 28V38C8 40.2091 9.79086 42 12 42H36C38.2091 42 40 40.2091 40 38V28" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <span class="upload-title">Upload H&amp;E Tissue Image</span>
+              <span class="upload-hint">Drag &amp; drop or click &bull; JPEG / PNG &bull; max 10 MB</span>
+            </label>
+            <div class="actions">
+              <button class="btn btn-primary" id="analyzeButton" disabled><span class="btn-text">Analyze</span><span class="btn-spinner" hidden></span></button>
+              <button class="btn btn-ghost" id="clearButton" disabled>Clear</button>
+            </div>
+            <p class="message" id="message" role="status"></p>
+          </div>
+          <div class="card preview-card animate-in" style="animation-delay:.08s">
+            <div class="card-label">Input Preview</div>
+            <div class="image-frame" id="previewFrame">
+              <img id="sourceImage" alt="Uploaded tissue sample">
+              <div class="empty-state" id="emptyPreview">
+                <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><rect x="6" y="6" width="36" height="36" rx="4" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><circle cx="18" cy="18" r="4" stroke="currentColor" stroke-width="2"/><path d="M6 34L16 24L26 34L34 26L42 34" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>No image selected</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ood-warning" id="oodWarning" hidden>
+          <div class="ood-icon">&#9888;</div>
+          <div class="ood-content">
+            <strong class="ood-title">Out-of-Distribution Input Detected</strong>
+            <p class="ood-text" id="oodText"></p>
+            <div class="ood-details" id="oodDetails"></div>
+          </div>
+        </div>
+
+        <div class="results-skeleton" id="resultsSkeleton" hidden>
+          <div class="card skeleton-card"><div class="skeleton-bar skeleton-title"></div><div class="skeleton-bar skeleton-meter"></div><div class="skeleton-bar skeleton-row"></div><div class="skeleton-bar skeleton-row"></div></div>
+          <div class="card skeleton-card"><div class="skeleton-bar skeleton-title"></div><div class="skeleton-rect"></div></div>
+        </div>
+
+        <div class="results-row" id="resultsGrid" hidden>
+          <article class="card result-card animate-in">
+            <div class="card-header"><span class="card-label">Prediction</span><span class="prediction-badge" id="predictionLabel">&mdash;</span></div>
+            <div class="prediction-name" id="predictionName"></div>
+            <div class="confidence-section">
+              <div class="confidence-header"><span class="confidence-label">Confidence</span><span class="confidence-value" id="confidenceText">0%</span></div>
+              <div class="meter-track"><div class="meter-fill" id="confidenceFill"></div></div>
+            </div>
+            <div class="class-breakdown"><div class="breakdown-title">Class Probabilities</div><div id="probabilities"></div></div>
+            <div class="diag-grid">
+              <div class="diag"><span class="diag-l">Entropy</span><code class="diag-v" id="entropyValue">0.000</code></div>
+              <div class="diag"><span class="diag-l">Feature Norm</span><code class="diag-v" id="featureNormValue">&mdash;</code></div>
+              <div class="diag"><span class="diag-l">Inference</span><code class="diag-v" id="inferenceTime">&mdash;</code></div>
+              <div class="diag"><span class="diag-l">OOD Status</span><code class="diag-v" id="oodStatus">&mdash;</code></div>
+            </div>
+          </article>
+          <article class="card result-card animate-in" style="animation-delay:.08s">
+            <div class="card-header"><span class="card-label">Grad-CAM Explanation</span><span class="layer-badge" id="targetLayer">&mdash;</span></div>
+            <div class="image-frame heatmap-frame" id="heatmapFrame">
+              <img id="heatmapImage" alt="Grad-CAM heatmap overlay">
+              <div class="empty-state" id="emptyHeatmap">Awaiting analysis</div>
+            </div>
+            <p class="gradcam-caption">Warm regions indicate areas the model focused on. Targets <code>conv5_block3_out</code>.</p>
+          </article>
+        </div>
+      </section>
+
+      <footer class="app-footer">
+        <span>OncoVision v1.0 &bull; ResNet-50 + Grad-CAM &bull; LC25000</span>
+        <span id="footerGPU"></span>
+      </footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
