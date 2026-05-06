@@ -24,6 +24,7 @@ CONFIG = load_config(CONFIG_PATH)
 API_CONFIG = CONFIG["api"]
 MODEL_CONFIG = CONFIG["model"]
 START_TIME = time.monotonic()
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 
 predictor: OncoVisionPredictor | None = None
 model_load_error: str | None = None
@@ -43,14 +44,21 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     yield
 
 
+from fastapi.staticfiles import StaticFiles
+
 app = FastAPI(title="OncoVision API", version="1.0.0", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[str(origin) for origin in API_CONFIG["cors_origins"]],
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Mount the static web UI
+WEB_DIR = PROJECT_ROOT / "web"
+if WEB_DIR.exists():
+    app.mount("/", StaticFiles(directory=str(WEB_DIR), html=True), name="web")
 
 
 def load_predictor() -> None:

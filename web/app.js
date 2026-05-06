@@ -3,7 +3,7 @@
    3-slide onboarding carousel + API + results rendering
    ============================================================ */
 
-const API_BASE_URL = "http://localhost:8001";
+const API_BASE_URL = "";
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
 const ALLOWED_TYPES = new Set(["image/jpeg", "image/png"]);
 

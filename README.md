@@ -7,6 +7,48 @@
 
 OncoVision is a production-ready deep learning system designed to classify lung cancer histopathological images with PhD-grade research rigor. Built on a ResNet-50 backbone, the system achieves **>99.5% test accuracy** and includes advanced calibration, out-of-distribution (OOD) detection, and explainability features suitable for clinical and research deployment.
 
+## System Architecture & Data Flow
+
+```mermaid
+graph TD
+    %% Styling
+    classDef frontend fill:#1E293B,stroke:#64748B,stroke-width:2px,color:#F8FAFC,rx:5px,ry:5px
+    classDef api fill:#0F172A,stroke:#3B82F6,stroke-width:2px,color:#EFF6FF,rx:5px,ry:5px
+    classDef model fill:#064E3B,stroke:#10B981,stroke-width:2px,color:#ECFDF5,rx:5px,ry:5px
+    classDef safety fill:#7F1D1D,stroke:#EF4444,stroke-width:2px,color:#FEF2F2,rx:5px,ry:5px
+    
+    %% Components
+    UI["💻 Clinical Web Dashboard<br>(HTML/JS + Glassmorphism)"]:::frontend
+    API["⚡ FastAPI Server<br>(uvicorn, port 8000)"]:::api
+    
+    subgraph "Core Inference Engine"
+        Preproc["🖼️ Preprocessing<br>(Resize, Normalize)"]:::model
+        ResNet["🧠 ResNet-50 Backbone<br>(Feature Extractor)"]:::model
+        Head["🎯 Classification Head<br>(Dense 512 → 256 → 3)"]:::model
+        Calib["🌡️ Temperature Scaling<br>(Probability Calibration)"]:::model
+    end
+    
+    subgraph "Safety & Explainability"
+        OOD["🛡️ Tri-Signal OOD Check<br>(L2 Norm, Entropy, Max Prob)"]:::safety
+        GradCAM["🔍 Grad-CAM<br>(Visual Explanation)"]:::safety
+    end
+    
+    %% Flow
+    UI -- "Image (JPEG/PNG)" --> API
+    API -- "Bytes" --> Preproc
+    Preproc --> ResNet
+    ResNet -- "Raw Features" --> Head
+    ResNet -- "Conv5_Block3" --> GradCAM
+    Head -- "Logits" --> Calib
+    Head -- "Feature Vector" --> OOD
+    Calib -- "Calibrated Confidences" --> API
+    OOD -- "Pass/Fail Flag" --> API
+    GradCAM -- "Heatmap Overlay" --> API
+    API -- "JSON + Image Bytes" --> UI
+```
+
+---
+
 ## Key Features
 
 - **High-Fidelity Classification**: Fine-tuned ResNet-50 identifying Lung Benign, Adenocarcinoma, and Squamous Cell Carcinoma.
