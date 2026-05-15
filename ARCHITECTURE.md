@@ -1,6 +1,6 @@
 # OncoVision System Architecture
 
-This document describes the architectural components, data pipelines, and research-grade evaluation suites of the OncoVision lung cancer histopathology classification system.
+This document describes the architectural components, data pipelines, and research-grade evaluation suites of the OncoVision lung cancer histopathology classification system. 
 
 ## 1. High-Level Data Flow
 
@@ -108,7 +108,7 @@ graph TD
 
 ## 5. API & Inference Server
 
-The inference pipeline is exposed via a high-performance FastAPI server designed for local or containerized deployment.
+The inference pipeline is exposed via a high-performance FastAPI server designed for local or containerized deployment for faster access.
 
 ```mermaid
 sequenceDiagram
